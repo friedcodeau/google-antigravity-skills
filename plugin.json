@@ -1,0 +1,13 @@
+{
+  "name": "google-antigravity-skills",
+  "description": "Single-source curated collection of the top Google, Gemini, and Antigravity Agent Skills.",
+  "author": {
+    "name": "friedcodeau",
+    "url": "https://github.com/friedcodeau"
+  },
+  "homepage": "https://github.com/friedcodeau/google-antigravity-skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/friedcodeau/google-antigravity-skills"
+  }
+}
