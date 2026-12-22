@@ -1,5 +1,11 @@
 # Google Antigravity Skills
 
+[![CI](https://github.com/friedcodeau/google-antigravity-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/friedcodeau/google-antigravity-skills/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/friedcodeau/google-antigravity-skills)](LICENSE)
+[![npm](https://img.shields.io/npm/v/google-antigravity-skills)](https://www.npmjs.com/package/google-antigravity-skills)
+[![VS Marketplace](https://img.shields.io/visual-studio-marketplace/v/friedcode.google-antigravity-skills)](https://marketplace.visualstudio.com/items?itemName=friedcode.google-antigravity-skills)
+[![Open VSX](https://img.shields.io/open-vsx/v/friedcode/google-antigravity-skills)](https://open-vsx.org/extension/friedcode/google-antigravity-skills)
+
 **A single-source curated library where the top Google, Gemini, and Antigravity Agent Skills live.**
 
 Every skill in this repository follows the [Agent Skills](https://agentskills.io) open standard and the [Google Antigravity Customization System](https://antigravity.google/docs/skills.md) (`skills/<name>/SKILL.md`), distributed from one repo across **VS Code Marketplace**, **Open VSX**, **npm**, and **Antigravity CLI**.
@@ -86,6 +92,7 @@ npx skills add friedcodeau/google-antigravity-skills --list
 
 ```bash
 npm install
+npm run validate:skills # Check every skills/<name>/SKILL.md frontmatter
 npm run sync:manifest   # Validate skills/ and sync package.json contributes.chatSkills
 npm run typecheck       # TypeScript strict check
 npm run compile         # Bundle extension, CLI, and programmatic API
@@ -111,4 +118,6 @@ This repository curates and adapts open-source skills and engineering documentat
 - [`google/styleguide`](https://github.com/google/styleguide)
 - [`google/osv-scanner`](https://github.com/google/osv-scanner)
 
-See [LICENSE](LICENSE) for full license terms.
+See [LICENSE](LICENSE) for the Apache-2.0 terms and [NOTICE](NOTICE) for upstream attribution.
+
+Community guidelines: [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).

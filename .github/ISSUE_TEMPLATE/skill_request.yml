@@ -1,0 +1,56 @@
+name: New skill request
+description: Propose a Google, Gemini, or Antigravity skill to add to this catalog.
+title: "[Skill]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This catalog is curated. A strong request names the upstream source,
+        license, and the agent tasks the skill should cover.
+  - type: input
+    id: skill-name
+    attributes:
+      label: Proposed skill name
+      description: Lowercase letters, numbers, and hyphens only.
+      placeholder: example-skill
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream source
+      description: Repository, docs, or spec URL.
+      placeholder: https://github.com/google/...
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Upstream license
+      placeholder: Apache-2.0
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why should this skill be included?
+      description: What tasks should an agent use it for, and why is it useful across projects?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope
+      description: What should SKILL.md cover, and what should stay out of scope?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The source is public and redistribution is allowed
+          required: true
+        - label: I agree to follow this project's Code of Conduct
+          required: true

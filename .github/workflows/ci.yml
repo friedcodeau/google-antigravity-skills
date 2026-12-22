@@ -18,6 +18,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Validate SKILL.md frontmatter
+        run: npm run validate:skills
+
       - name: Check skill frontmatter & manifest sync
         run: npm run check:manifest
 

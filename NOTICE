@@ -1,0 +1,47 @@
+Google Antigravity Skills
+Copyright 2026 Fried Code
+
+This product includes software and documentation curated and adapted from
+open-source projects published by Google and related Google organizations.
+
+Upstream sources and licenses:
+
+- google/skills
+  https://github.com/google/skills
+  Licensed under the Apache License, Version 2.0
+
+- google-gemini/demolab
+  https://github.com/google-gemini/demolab
+  Licensed under the Apache License, Version 2.0
+
+- google-gemini/gemini-skills
+  https://github.com/google-gemini/gemini-skills
+  Licensed under the Apache License, Version 2.0
+
+- google-labs-code/stitch-skills
+  https://github.com/google-labs-code/stitch-skills
+  Licensed under the Apache License, Version 2.0
+
+- google/elephant-goldfish-model
+  https://github.com/google/elephant-goldfish-model
+  Licensed under the Apache License, Version 2.0
+
+- google/eng-practices
+  https://github.com/google/eng-practices
+  Licensed under the Creative Commons Attribution 3.0 Unported License
+
+- google/styleguide
+  https://github.com/google/styleguide
+  Licensed under the Creative Commons Attribution 3.0 Unported License
+  (code samples in the style guides are licensed under the Apache License,
+  Version 2.0)
+
+- google/osv-scanner
+  https://github.com/google/osv-scanner
+  Licensed under the Apache License, Version 2.0
+
+Skills in this repository retain the license notices of their upstream
+sources. See each skill directory and SKILL.md for skill-specific notices.
+
+This NOTICE file is provided for informational attribution under Apache
+License 2.0 Section 4(d). It does not modify the License.

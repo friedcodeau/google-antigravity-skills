@@ -2,6 +2,13 @@
 
 All notable changes to **Google Antigravity Skills** will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Canonical Apache-2.0 `LICENSE` text so GitHub can detect the license, plus a `NOTICE` file for upstream attribution.
+- Community files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue templates, pull request template, and `AGENTS.md`.
+- CI validation of every skill's `SKILL.md` frontmatter, README badges, and a GitHub social preview image.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

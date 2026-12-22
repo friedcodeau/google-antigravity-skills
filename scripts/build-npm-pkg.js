@@ -118,6 +118,7 @@ export declare function removeBundledSkills(
   copyDir(path.join(rootDir, 'skills'), path.join(outDir, 'skills'));
   fs.copyFileSync(path.join(rootDir, 'README.md'), path.join(outDir, 'README.md'));
   fs.copyFileSync(path.join(rootDir, 'LICENSE'), path.join(outDir, 'LICENSE'));
+  fs.copyFileSync(path.join(rootDir, 'NOTICE'), path.join(outDir, 'NOTICE'));
 
   const npmPkg = {
     name: 'google-antigravity-skills',
@@ -134,7 +135,7 @@ export declare function removeBundledSkills(
     bin: {
       'google-antigravity-skills': './dist/cli.js',
     },
-    files: ['dist', 'skills', 'README.md', 'LICENSE'],
+    files: ['dist', 'skills', 'README.md', 'LICENSE', 'NOTICE'],
     engines: {
       node: '>=18.0.0',
     },

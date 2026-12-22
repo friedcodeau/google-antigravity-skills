@@ -199,6 +199,7 @@
   "scripts": {
     "sync:manifest": "node scripts/sync-manifest.mjs",
     "check:manifest": "node scripts/sync-manifest.mjs --check",
+    "validate:skills": "node scripts/validate-skills.mjs",
     "vscode:prepublish": "npm run check:manifest && NODE_ENV=production npm run compile",
     "compile": "node esbuild.js",
     "watch": "node esbuild.js --watch",

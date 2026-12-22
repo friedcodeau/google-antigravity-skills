@@ -70,6 +70,7 @@ jobs:
           echo "version=$PKG_VER" >> "$GITHUB_OUTPUT"
 
       - run: npm ci
+      - run: npm run validate:skills
       - run: npm run check:manifest
       - run: npm run typecheck
       - run: npm run compile

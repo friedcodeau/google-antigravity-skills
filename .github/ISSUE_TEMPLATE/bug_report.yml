@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a problem with a skill, the CLI, the extension, or install scripts.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Search existing issues first.
+        For security reports, use SECURITY.md instead of this form.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Skill content (SKILL.md or references)
+        - npm CLI
+        - VS Code / Open VSX extension
+        - Install script
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill name
+      description: If this is about one skill, enter its directory name.
+      placeholder: google-code-review
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: 0.1.0 or git SHA
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or extra context
+      render: shell
+  - type: checkboxes
+    id: coc
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true
