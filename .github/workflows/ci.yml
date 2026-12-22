@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check skill frontmatter & manifest sync
+        run: npm run check:manifest
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Compile bundles
+        run: npm run compile
+
+      - name: Run unit & integration tests
+        run: npm test
+
+      - name: Verify VSIX package builds cleanly
+        run: npm run package
+
+      - name: Verify npm package builds & smoke-test CLI
+        run: |
+          npm run build:npm
+          npm pack --dry-run ./dist-npm
+          node ./dist-npm/dist/cli.js doctor --json
+          node ./dist-npm/dist/cli.js list

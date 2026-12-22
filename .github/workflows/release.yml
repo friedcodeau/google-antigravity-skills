@@ -1,0 +1,165 @@
+name: Release
+
+# Publishes one version to:
+#   1. Visual Studio Code Marketplace (OIDC Trusted Publishing via vsce --oidc)
+#   2. Open VSX Registry (ovsx publish via OVSX_PAT)
+#   3. npm Registry (google-antigravity-skills from ./dist-npm via NPM_TOKEN)
+#   4. GitHub Release (with .vsix attached)
+#
+# All credential & preflight checks run BEFORE any registry upload so a bad
+# token cannot leave registries out of sync. Re-runs skip already-published
+# versions cleanly.
+#
+# One-time manual setup:
+# 1. Visual Studio Marketplace: add a Trusted Publishing policy for publisher
+#    `friedcode`, repository `friedcodeau/google-antigravity-skills`, and
+#    workflow `.github/workflows/release.yml`.
+# 2. Open VSX: ensure namespace `friedcode` exists and add secret `OVSX_PAT`.
+# 3. npm: add secret `NPM_TOKEN` with publish permission for `google-antigravity-skills`.
+# 4. Push tag `vX.Y.Z` matching `package.json` `version`.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Require publish secrets before doing anything else
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [ -n "${OVSX_PAT:-}" ] || missing+=("OVSX_PAT")
+          [ -n "${NPM_TOKEN:-}" ] || missing+=("NPM_TOKEN")
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "Refusing to release. Missing Actions secrets: ${missing[*]}"
+            echo "Note: VS Code Marketplace uses OIDC Trusted Publishing (no VSCE_PAT needed)."
+            exit 1
+          fi
+
+      - name: Verify tag matches package.json version
+        id: version
+        run: |
+          set -euo pipefail
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER=$(node -p "require('./package.json').version")
+          if [ "$TAG_VER" != "$PKG_VER" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $PKG_VER"
+            exit 1
+          fi
+          echo "version=$PKG_VER" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+      - run: npm run check:manifest
+      - run: npm run typecheck
+      - run: npm run compile
+      - run: npm test
+      - run: npm run package
+      - run: npm run build:npm
+
+      - name: Preflight VS Code Marketplace OIDC
+        run: |
+          set -euo pipefail
+          publisher=$(node -p "require('./package.json').publisher")
+          if [ "$publisher" != "friedcode" ]; then
+            echo "package.json publisher is '${publisher}', expected 'friedcode'."
+            exit 1
+          fi
+          token_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=api://AzureADTokenExchange"
+          status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "$token_url")
+          if [ "$status" != "200" ]; then
+            echo "GitHub refused Marketplace OIDC token request (HTTP ${status})."
+            exit 1
+          fi
+          echo "Marketplace OIDC preflight ok for publisher ${publisher}."
+
+      - name: Preflight Open VSX namespace & token
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          set -euo pipefail
+          ns_status=$(curl -sS -o /dev/null -w "%{http_code}" https://open-vsx.org/api/friedcode)
+          if [ "$ns_status" != "200" ]; then
+            echo "Open VSX namespace 'friedcode' is not publishable (HTTP ${ns_status})."
+            exit 1
+          fi
+          pat_status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer ${OVSX_PAT}" \
+            https://open-vsx.org/api/friedcode/verify-pat)
+          if [ "$pat_status" != "200" ]; then
+            echo "OVSX_PAT cannot publish to namespace 'friedcode' (HTTP ${pat_status})."
+            exit 1
+          fi
+
+      - name: Preflight npm token & package dry-run
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm whoami --registry https://registry.npmjs.org
+          version="${{ steps.version.outputs.version }}"
+          if npm view "google-antigravity-skills@${version}" version >/dev/null 2>&1; then
+            echo "google-antigravity-skills@${version} is already on npm; publish will be skipped."
+          else
+            npm publish ./dist-npm --dry-run --access public
+          fi
+
+      - name: Publish to VS Code Marketplace
+        run: |
+          set -euo pipefail
+          unset VSCE_PAT
+          npx @vscode/vsce publish --packagePath *.vsix --oidc --skip-duplicate
+
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.version }}"
+          status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            "https://open-vsx.org/api/friedcode/google-antigravity-skills/${version}")
+          if [ "$status" = "200" ]; then
+            echo "Open VSX friedcode.google-antigravity-skills@${version} is already published."
+          else
+            npx --yes ovsx publish *.vsix -p "$OVSX_PAT"
+          fi
+
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.version }}"
+          if npm view "google-antigravity-skills@${version}" version >/dev/null 2>&1; then
+            echo "google-antigravity-skills@${version} is already on npm."
+          else
+            npm publish ./dist-npm --access public
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: '*.vsix'
+          generate_release_notes: true

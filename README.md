@@ -2,35 +2,58 @@
 
 **A single-source curated library where the top Google, Gemini, and Antigravity Agent Skills live.**
 
-Every skill in this repository follows the [Agent Skills](https://agentskills.io) open standard and the [Google Antigravity Customization System](https://antigravity.google/docs/skills.md) (`skills/<name>/SKILL.md`), packaged with a native `plugin.json` so you can install the entire library once and use it across all of your projects.
+Every skill in this repository follows the [Agent Skills](https://agentskills.io) open standard and the [Google Antigravity Customization System](https://antigravity.google/docs/skills.md) (`skills/<name>/SKILL.md`), distributed from one repo across **VS Code Marketplace**, **Open VSX**, **npm**, and **Antigravity CLI**.
 
 ---
 
 ## Quick Install
 
-### Option 1: Install as an Antigravity Plugin (Recommended)
+### Option 1: VS Code Marketplace / Open VSX Extension
+Install **`friedcode.google-antigravity-skills`** in **VS Code**, **Antigravity IDE**, **Cursor**, **Windsurf**, or **VSCodium**:
+
+```bash
+code --install-extension friedcode.google-antigravity-skills
+```
+
+- Opens a **Google Antigravity Skills** sidebar showing live global & workspace sync status for every skill.
+- One-click commands to sync all (or selected) skills to `~/.gemini/config/skills/` or `<workspace>/.agents/skills/`.
+- Automatically registers all bundled skills via VS Code's native `contributes.chatSkills` contribution point.
+- Uses SHA-256 manifest tracking so your own custom skills and local edits are never silently overwritten.
+
+### Option 2: npm CLI (`npx`)
+Install globally for all Antigravity projects on your machine or into a single project workspace:
+
+```bash
+# Install all curated skills globally (~/.gemini/config/skills)
+npx google-antigravity-skills install
+
+# Install into a project workspace (.agents/skills)
+npx google-antigravity-skills install --workspace .
+
+# Pick specific skills or preview with --dry-run
+npx google-antigravity-skills install --skill egm-design-review,google-code-review --dry-run
+
+# Inspect catalog, sync status, or uninstall managed skills
+npx google-antigravity-skills list
+npx google-antigravity-skills status
+npx google-antigravity-skills doctor
+npx google-antigravity-skills uninstall --global
+```
+
+### Option 3: Antigravity Native Plugin (`agy`)
 ```bash
 agy plugin install https://github.com/friedcodeau/google-antigravity-skills
 ```
 
-### Option 2: Install Globally for All Projects on Your Machine
-Copies every skill into `~/.gemini/config/skills/` (Antigravity's global discovery path):
+### Option 4: Direct Git / Shell Script or `npx skills`
 ```bash
+# Shell installer into ~/.gemini/config/skills/ (or --workspace <dir>)
 git clone https://github.com/friedcodeau/google-antigravity-skills.git /tmp/google-antigravity-skills
 bash /tmp/google-antigravity-skills/scripts/install.sh
 rm -rf /tmp/google-antigravity-skills
-```
 
-### Option 3: Install into a Single Project Workspace
-Copies every skill into `<project>/.agents/skills/` so it can be committed and shared with your team:
-```bash
-bash /path/to/google-antigravity-skills/scripts/install.sh --workspace /path/to/your/project
-```
-
-### Option 4: Install Individual Skills via `npx skills`
-```bash
+# Or via the open skills CLI
 npx skills add friedcodeau/google-antigravity-skills --list
-npx skills add friedcodeau/google-antigravity-skills --skill egm-design-review
 ```
 
 ---
@@ -59,27 +82,19 @@ npx skills add friedcodeau/google-antigravity-skills --skill egm-design-review
 
 ---
 
-## Repository Layout
+## Development & Publishing
 
-```text
-google-antigravity-skills/
-├── plugin.json                # Native Antigravity plugin manifest
-├── README.md                  # Catalog & installation guide
-├── LICENSE                    # Apache-2.0
-├── scripts/
-│   └── install.sh             # Global (~/.gemini/config/skills) or workspace installer
-└── skills/
-    ├── deep-research/
-    ├── egm-design-review/
-    ├── extract-design-md/
-    ├── finding-google-skills/
-    ├── gemini-embeddings-rag/
-    ├── gemini-frontend-design/
-    ├── google-code-review/
-    ├── google-osv-security-scan/
-    ├── google-web-style/
-    └── sign-in-with-google-web/
+```bash
+npm install
+npm run sync:manifest   # Validate skills/ and sync package.json contributes.chatSkills
+npm run typecheck       # TypeScript strict check
+npm run compile         # Bundle extension, CLI, and programmatic API
+npm test                # Run core unit & integration tests
+npm run package         # Build .vsix for VS Code Marketplace & Open VSX
+npm run build:npm       # Stage self-contained npm package in ./dist-npm
 ```
+
+Tagging `vX.Y.Z` (matching `package.json` `version`) triggers `.github/workflows/release.yml` to publish simultaneously to Visual Studio Marketplace (OIDC), Open VSX (`OVSX_PAT`), npm (`NPM_TOKEN`), and GitHub Releases.
 
 ---
 

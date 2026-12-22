@@ -1,0 +1,218 @@
+{
+  "name": "google-antigravity-skills",
+  "displayName": "Google Antigravity Skills",
+  "description": "Single-source curated library of top Google, Gemini, and Antigravity Agent Skills — sync globally to Antigravity or any workspace.",
+  "version": "0.1.0",
+  "publisher": "friedcode",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Fried Code",
+    "url": "https://github.com/friedcodeau"
+  },
+  "homepage": "https://github.com/friedcodeau/google-antigravity-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/friedcodeau/google-antigravity-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/friedcodeau/google-antigravity-skills/issues"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "google",
+    "gemini",
+    "agent-skills",
+    "skills",
+    "ai-agents",
+    "egm"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "chatSkills": [
+      {
+        "path": "./skills/deep-research/SKILL.md"
+      },
+      {
+        "path": "./skills/egm-design-review/SKILL.md"
+      },
+      {
+        "path": "./skills/extract-design-md/SKILL.md"
+      },
+      {
+        "path": "./skills/finding-google-skills/SKILL.md"
+      },
+      {
+        "path": "./skills/gemini-embeddings-rag/SKILL.md"
+      },
+      {
+        "path": "./skills/gemini-frontend-design/SKILL.md"
+      },
+      {
+        "path": "./skills/google-code-review/SKILL.md"
+      },
+      {
+        "path": "./skills/google-osv-security-scan/SKILL.md"
+      },
+      {
+        "path": "./skills/google-web-style/SKILL.md"
+      },
+      {
+        "path": "./skills/sign-in-with-google-web/SKILL.md"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "googleAntigravitySkills",
+          "title": "Google Antigravity Skills",
+          "icon": "images/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "googleAntigravitySkills": [
+        {
+          "id": "googleAntigravitySkills.catalog",
+          "name": "Curated Google Skills",
+          "contextualTitle": "Google Antigravity Skills"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "googleAntigravitySkills.installGlobal",
+        "title": "Install / Sync All Globally (~/.gemini/config/skills)",
+        "category": "Google Antigravity Skills",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "googleAntigravitySkills.installWorkspace",
+        "title": "Install / Sync All to Workspace (.agents/skills)",
+        "category": "Google Antigravity Skills",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "googleAntigravitySkills.installSelected",
+        "title": "Pick Skills to Install...",
+        "category": "Google Antigravity Skills",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "googleAntigravitySkills.installSingleGlobal",
+        "title": "Install Skill Globally",
+        "category": "Google Antigravity Skills",
+        "icon": "$(desktop-download)"
+      },
+      {
+        "command": "googleAntigravitySkills.installSingleWorkspace",
+        "title": "Install Skill to Workspace",
+        "category": "Google Antigravity Skills",
+        "icon": "$(repo-push)"
+      },
+      {
+        "command": "googleAntigravitySkills.openSkill",
+        "title": "View Skill Instructions (SKILL.md)",
+        "category": "Google Antigravity Skills",
+        "icon": "$(book)"
+      },
+      {
+        "command": "googleAntigravitySkills.uninstallGlobal",
+        "title": "Uninstall Managed Global Skills",
+        "category": "Google Antigravity Skills",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "googleAntigravitySkills.refresh",
+        "title": "Refresh Skills Status",
+        "category": "Google Antigravity Skills",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "googleAntigravitySkills.installGlobal",
+          "when": "view == googleAntigravitySkills.catalog",
+          "group": "navigation@1"
+        },
+        {
+          "command": "googleAntigravitySkills.installWorkspace",
+          "when": "view == googleAntigravitySkills.catalog",
+          "group": "navigation@2"
+        },
+        {
+          "command": "googleAntigravitySkills.refresh",
+          "when": "view == googleAntigravitySkills.catalog",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "googleAntigravitySkills.openSkill",
+          "when": "view == googleAntigravitySkills.catalog && viewItem == skill",
+          "group": "inline@1"
+        },
+        {
+          "command": "googleAntigravitySkills.installSingleGlobal",
+          "when": "view == googleAntigravitySkills.catalog && viewItem == skill",
+          "group": "inline@2"
+        },
+        {
+          "command": "googleAntigravitySkills.installSingleWorkspace",
+          "when": "view == googleAntigravitySkills.catalog && viewItem == skill",
+          "group": "1_workspace@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Google Antigravity Skills",
+      "properties": {
+        "googleAntigravitySkills.autoSyncGlobal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically sync bundled Google Antigravity skills to your global skills directory (~/.gemini/config/skills) on install and extension updates."
+        },
+        "googleAntigravitySkills.globalSkillsPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path for global skills. Leave empty to use ~/.gemini/config/skills."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "sync:manifest": "node scripts/sync-manifest.mjs",
+    "check:manifest": "node scripts/sync-manifest.mjs --check",
+    "vscode:prepublish": "npm run check:manifest && NODE_ENV=production npm run compile",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node esbuild.js --test && node --test dist/core.test.js",
+    "package": "npm run check:manifest && NODE_ENV=production npx @vscode/vsce package --no-dependencies",
+    "build:npm": "npm run check:manifest && node scripts/build-npm-pkg.js",
+    "prepublishOnly": "node -e \"console.error('Refusing to npm-publish the extension root. Run npm run build:npm and publish ./dist-npm instead.'); process.exit(1)\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  }
+}
